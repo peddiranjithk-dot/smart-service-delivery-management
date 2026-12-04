@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="grid5">
+  {% for k, v in stats.items() %}
+  <div class="card stat"><div class="num">{{ v }}</div><div class="muted">{{ k }}</div></div>
+  {% endfor %}
+  <div class="card stat"><div class="num">{{ avg or '—' }}</div><div class="muted">Avg. Rating</div></div>
+</div>
+<div class="row-between">
+  <h3>Latest Requests</h3>
+  <a href="{{ url_for('all_requests') }}">View all &rarr;</a>
+</div>
+<table>
+  <tr><th>#</th><th>Title</th><th>Customer</th><th>Category</th><th>Status</th><th>Staff</th><th>Rating</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.id }}</td><td>{{ r.title }}</td><td>{{ r.customer }}</td><td>{{ r.category }}</td>
+    <td><span class="tag s-{{ r.status|replace(' ','')|lower }}">{{ r.status }}</span></td>
+    <td>{{ r.staff or '—' }}</td>
+    <td>{{ (r.rating ~ ' ★') if r.rating else '—' }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">No requests yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

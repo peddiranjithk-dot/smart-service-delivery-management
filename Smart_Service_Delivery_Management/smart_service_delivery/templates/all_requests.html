@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}All Requests{% endblock %}
+{% block content %}
+<div class="row-between">
+  <h2>All Service Requests</h2>
+  <div>
+    <a class="chip {% if not current %}on{% endif %}" href="{{ url_for('all_requests') }}">All</a>
+    {% for s in statuses %}
+      <a class="chip {% if current == s %}on{% endif %}" href="{{ url_for('all_requests', status=s) }}">{{ s }}</a>
+    {% endfor %}
+  </div>
+</div>
+<table>
+  <tr><th>#</th><th>Request</th><th>Customer</th><th>Priority</th><th>Status</th><th>Assign / Reassign</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.title }} <small class="muted">({{ r.category }})</small><br><small class="muted">{{ r.created_at }}</small></td>
+    <td>{{ r.customer }}</td>
+    <td><span class="tag p-{{ r.priority|lower }}">{{ r.priority }}</span></td>
+    <td><span class="tag s-{{ r.status|replace(' ','')|lower }}">{{ r.status }}</span><br><small>{{ r.staff or '' }}</small></td>
+    <td>
+      {% if r.status != 'Completed' %}
+      <form method="post" action="{{ url_for('assign', rid=r.id) }}" class="inline">
+        <select name="staff_id">
+          <option value="">-- staff --</option>
+          {% for s in staff %}<option value="{{ s.id }}" {% if s.name == r.staff %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+        </select>
+        <button class="btn small">Assign</button>
+      </form>
+      {% else %}Done{% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">No requests found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

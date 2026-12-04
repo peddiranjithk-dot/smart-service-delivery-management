@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}My Requests{% endblock %}
+{% block content %}
+<div class="row-between">
+  <h2>My Service Requests</h2>
+  <a class="btn" href="{{ url_for('new_request') }}">+ New Request</a>
+</div>
+{% if rows %}
+<table>
+  <tr><th>#</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Staff</th><th>Updated</th><th>Feedback</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.title }}<br><small class="muted">{{ r.description }}</small></td>
+    <td>{{ r.category }}</td>
+    <td><span class="tag p-{{ r.priority|lower }}">{{ r.priority }}</span></td>
+    <td><span class="tag s-{{ r.status|replace(' ','')|lower }}">{{ r.status }}</span></td>
+    <td>{{ r.staff or '—' }}</td>
+    <td>{{ r.updated_at }}</td>
+    <td>
+      {% if r.status == 'Completed' and not r.rating %}
+        <form method="post" action="{{ url_for('feedback', rid=r.id) }}" class="inline">
+          <select name="rating">
+            {% for i in range(5,0,-1) %}<option value="{{ i }}">{{ i }} &#9733;</option>{% endfor %}
+          </select>
+          <input name="feedback" placeholder="Comment">
+          <button class="btn small">Send</button>
+        </form>
+      {% elif r.rating %}
+        {{ r.rating }} &#9733;<br><small class="muted">{{ r.feedback }}</small>
+      {% else %}—{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">You have not raised any requests yet.</p>
+{% endif %}
+{% endblock %}

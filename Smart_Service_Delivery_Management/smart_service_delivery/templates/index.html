@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Smart Service Delivery Management</h1>
+  <p>Request a service, get it assigned to the right professional, track progress in real time and rate the result.</p>
+  <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+  <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+</section>
+<section class="grid3">
+  <div class="card"><h3>1. Request</h3><p>Customers raise a service request with category and priority.</p></div>
+  <div class="card"><h3>2. Assign</h3><p>Admin assigns the job to an available staff member.</p></div>
+  <div class="card"><h3>3. Track &amp; Rate</h3><p>Staff update status; customers follow progress and give feedback.</p></div>
+</section>
+{% endblock %}

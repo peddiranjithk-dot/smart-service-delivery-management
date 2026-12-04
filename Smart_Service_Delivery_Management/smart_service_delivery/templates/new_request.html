@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}New Request{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>New Service Request</h2>
+  <form method="post">
+    <label>Title <input name="title" required></label>
+    <label>Category
+      <select name="category">
+        {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Priority
+      <select name="priority">
+        {% for p in priorities %}<option {% if p == 'Medium' %}selected{% endif %}>{{ p }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Description <textarea name="description" rows="5" required></textarea></label>
+    <button class="btn" type="submit">Submit Request</button>
+  </form>
+</div>
+{% endblock %}
